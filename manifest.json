@@ -1,0 +1,23 @@
+{
+ "name": "วงล้อปีใหม่ โรงเรียนเทพศิรินทร์พุแค สระบุรี",
+ "short_name": "วงล้อปีใหม่",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#FFCE1F",
+ "theme_color": "#FFCE1F",
+ "icons": [
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
