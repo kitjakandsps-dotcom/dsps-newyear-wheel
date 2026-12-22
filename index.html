@@ -561,17 +561,20 @@ function layout(){
   if($('v-station').hidden)return;
   var w=innerWidth,h=innerHeight,s=$('side').style,top=DEMO?24:0;
   var wide=w>h*1.12;$('st-credit').style.textAlign='left';
+  // วงล้อต้องอยู่ในจอครบทั้งวง: ขอบนอก 1.07R ทุกด้าน เข็มยื่นถึง 1.16R ทางขวา
   if(wide){
-    var R=Math.min(h*.56,w*.335),cx=R*.86,x=cx+R*1.24,pad=Math.max(14,h*.035);
-    W.size(w,h,cx,h/2+top/2,R);
+    var pad=Math.max(14,h*.035),side=Math.min(640,Math.max(340,w*.34)),area=w-side;
+    var R=Math.max(60,Math.min((h-top-pad*2)/2.14,(area-pad*2)/2.23)),cx=area/2-R*.045;
+    W.size(w,h,cx,top+(h-top)/2,R);
+    var x=Math.max(area,cx+R*1.16+pad);
     s.left=x+'px';s.right=Math.max(16,w*.025)+'px';s.top=pad+top+'px';s.bottom=pad*.7+'px';s.width='auto';
     bigMax=Math.min(h*(h<450?.16:.2),150);
     $('v-station').classList.toggle('stack',h>=600&&w-x<460);
   }else{
     $('v-station').classList.remove('stack');bigMax=Math.min(h*.085,96);
     var hd=document.querySelector('#side .head').offsetHeight+22,ac=document.querySelector('#side .acts').offsetHeight;
-    var R2=Math.max(90,Math.min(w*.5,(h-top-hd-ac-bigMax*1.3-60)/2.14)),cy=top+hd+R2*1.06;
-    W.size(w,h,w-R2*1.2-Math.max(0,(w-R2*2.4)/2),cy,R2);
+    var R2=Math.max(80,Math.min((w-32)/2.23,(h-top-hd-ac-bigMax*1.3-60)/2.14)),cy=top+hd+R2*1.07;
+    W.size(w,h,w/2-R2*.045,cy,R2);
     s.left=s.right='20px';s.top=top+14+'px';s.bottom='10px';s.width='auto';
   }
   $('v-station').classList.toggle('tall',!wide);
